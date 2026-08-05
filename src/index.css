@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@theme {
+  /* ============================================================
+     VetMate brand tokens — surfaced as Tailwind utilities
+     ============================================================ */
+
+  /* Brand palette */
+  --color-brand: #8fd6b4;
+  --color-brand-cta: #5cb68f;
+  --color-brand-dark: #3e9773;
+  --color-brand-light: #eaf7f0;
+  --color-brand-tint: #f4fbf7;
+  --color-accent: #b8e8d0;
+
+  /* Surfaces */
+  --color-surface: #ffffff;
+  --color-muted: #f7f8fa;
+  --color-cream: #fff6e7;
+  --color-cream-2: #fdf2e0;
+
+  /* Text */
+  --color-ink: #0f1a24;
+  --color-ink-soft: #4a5461;
+  --color-ink-mute: #6b7684;
+
+  /* Lines */
+  --color-line: #e8ebf0;
+  --color-line-strong: #d4d9e0;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 26, 36, 0.04),
+    0 1px 3px rgba(15, 26, 36, 0.03);
+  --shadow-md: 0 4px 12px rgba(15, 26, 36, 0.05),
+    0 2px 6px rgba(15, 26, 36, 0.04);
+  --shadow-lg: 0 20px 40px -12px rgba(15, 26, 36, 0.12),
+    0 10px 20px -8px rgba(15, 26, 36, 0.06);
+  --shadow-brand: 0 12px 30px -10px rgba(92, 182, 143, 0.4);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* Container */
+  --container-app: 1280px;
+
+  /* Custom animations */
+  --animate-rise: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float-a: floatA 6s ease-in-out infinite;
+  --animate-float-b: floatB 7s ease-in-out infinite;
+  --animate-float-mobile: floatMobile 6.5s ease-in-out infinite;
+  --animate-float-y: floatY 8s ease-in-out infinite;
+  --animate-typing: typing 1.4s infinite ease-in-out;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes floatA {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes floatB {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes floatMobile {
+    0%,
+    100% {
+      transform: translate(-50%, 0);
+    }
+    50% {
+      transform: translate(-50%, -10px);
+    }
+  }
+  @keyframes floatY {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+  @keyframes typing {
+    0%,
+    60%,
+    100% {
+      opacity: 0.3;
+      transform: translateY(0);
+    }
+    30% {
+      opacity: 1;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+:root {
+  color-scheme: light;
+  color: var(--color-ink-soft);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-synthesis: none;
+  font-family: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink-soft);
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Component utility shortcuts (small enough to stay ergonomic)
+   ============================================================ */
+@utility container-app {
+  width: 100%;
+  max-width: var(--container-app);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: var(--color-brand-light);
+  color: var(--color-brand-dark);
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  &::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--color-brand);
+    border-radius: 50%;
+  }
+}
